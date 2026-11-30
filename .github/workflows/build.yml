@@ -60,3 +60,44 @@ jobs:
           path: src-tauri/target/release/bundle/**/*
           if-no-files-found: error
           retention-days: 14
+  
+  build-arch:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build Arch package
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:base-devel \
+            bash -euxo pipefail -c '
+              pacman -Syu --noconfirm --needed \
+                nodejs npm rust base-devel shadow \
+                webkit2gtk-4.1 curl wget file openssl \
+                appmenu-gtk-module libappindicator-gtk3 \
+                librsvg xdotool
+
+              useradd -m builder
+              chown -R builder:builder /workspace
+
+              runuser -u builder -- bash -c "
+                cd /workspace
+                npm ci
+                npx tauri build --bundles pacman
+                cd src-tauri/target/release/bundle/pacman
+                makepkg --noconfirm
+              "
+            '
+
+      - name: Upload Arch installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: installers-arch-linux
+          path: src-tauri/target/release/bundle/pacman/*.pkg.tar.zst
+          if-no-files-found: error
+          retention-days: 14
+
