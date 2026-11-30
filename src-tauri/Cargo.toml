@@ -1,0 +1,31 @@
+[package]
+name = "matrix-client"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "matrix_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+# SQLCipher-encrypted local search database with FTS5.
+# Vendor OpenSSL so the same source builds on Linux, macOS and Windows without
+# relying on a system OpenSSL installation (Windows is only supported by the
+# vendored variant of SQLCipher in libsqlite3-sys).
+rusqlite = { version = "0.40", features = ["bundled-sqlcipher-vendored-openssl"] }
+serde = { version = "1", features = ["derive"] }
+rand = "0.8"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+src-tauri/target/
+.cargo-home/
+.probe/
+.e2e/
+.chrome/
+.npm-cache/
+
+# local env / editor
+.env
+.env.*
+*.log
+.DS_Store
+.vscode/
+.idea/
