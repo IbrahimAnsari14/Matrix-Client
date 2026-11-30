@@ -114,7 +114,3 @@ docs/PROGRESS.md         Detailed implementation and design notes
 - Room-key exports use the Matrix/Element standard: PBKDF2-HMAC-SHA512, AES-256-CTR and HMAC-SHA256. They can be imported by Element Web and vice versa. Legacy Matrix Desktop envelopes are still importable; the SDK never writes plaintext Megolm sessions to disk.
 - Notification previews can be disabled; when they are off only the sender name and “new message” are shown.
 - Logout stops sync, clears the encrypted crypto store, deletes keychain secrets, and resets the local search DB and key.
-
-## Known limitations
-
-See `docs/PROGRESS.md` for the full list. Highlights: QR-code verification is not implemented (SAS/emoji only), SSO/MAS login is not supported (password login only), local search indexes only history that has been decrypted/loaded on this device, and there is no voice transcription. Notification delivery still depends on the desktop's notification daemon (`notify-rust`/D-Bus).
